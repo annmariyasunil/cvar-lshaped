@@ -12,15 +12,21 @@ In a two-stage stochastic program you make a decision $x$ now, then a random sce
 
 There are $S$ scenarios with probabilities $p_s$. The second-stage cost in scenario $s$ is
 
-$$L_s(x) = \min_{y}\ \{\, q_s^\top y \;:\; W_s y \ge h_s - T_s x,\ 0 \le y \le u_s \,\}.$$
+```math
+L_s(x) = \min_{y}\ \{\, q_s^\top y \;:\; W_s y \ge h_s - T_s x,\ 0 \le y \le u_s \,\}.
+```
 
 The problem solved is
 
-$$\min_{x \in X}\ c^\top x + \rho\,\mathbb{E}[L(x)] + (1-\rho)\,\mathrm{CVaR}_\alpha[L(x)], \qquad 0 \le \rho \le 1,$$
+```math
+\min_{x \in X}\ c^\top x + \rho\,\mathbb{E}[L(x)] + (1-\rho)\,\mathrm{CVaR}_\alpha[L(x)], \qquad 0 \le \rho \le 1,
+```
 
 and CVaR is written with the formula of Rockafellar and Uryasev,
 
-$$\mathrm{CVaR}_\alpha[L] = \min_{\eta}\ \Big\{ \eta + \frac{1}{1-\alpha} \sum_s p_s \max(L_s - \eta,\ 0) \Big\}.$$
+```math
+\mathrm{CVaR}_\alpha[L] = \min_{\eta}\ \Big\{ \eta + \frac{1}{1-\alpha} \sum_s p_s \max(L_s - \eta,\ 0) \Big\}.
+```
 
 The threshold $\eta$ becomes one extra first-stage variable, and each scenario gets one extra variable $z_s \ge L_s - \eta$, $z_s \ge 0$. With $\rho = 1$ this is the ordinary risk-neutral problem.
 
@@ -126,15 +132,21 @@ Objectives are costs, so negative means profit. With more weight on the tail, th
 
 The master problem chooses $x$, $\eta$ and a variable $\theta$ that under-estimates the expected scenario cost:
 
-$$\min\ c^\top x + (1-\rho)\,\eta + \theta \quad \text{s.t.}\quad x \in X,\quad \theta \ge a_k + \beta_k^\top x + \gamma_k\,\eta \ \text{ for each cut } k.$$
+```math
+\min\ c^\top x + (1-\rho)\,\eta + \theta \quad \text{s.t.}\quad x \in X,\quad \theta \ge a_k + \beta_k^\top x + \gamma_k\,\eta \ \text{ for each cut } k.
+```
 
 For a trial point $(\hat x, \hat\eta)$, each scenario solves a linear program
 
-$$\phi_s(\hat x, \hat\eta) = \min\ \rho\, q_s^\top y + \frac{1-\rho}{1-\alpha}\, z \quad \text{s.t.}\quad W_s y \ge h_s - T_s \hat x,\quad z - q_s^\top y \ge -\hat\eta,\quad 0 \le y \le u_s,\ z \ge 0,$$
+```math
+\phi_s(\hat x, \hat\eta) = \min\ \rho\, q_s^\top y + \frac{1-\rho}{1-\alpha}\, z \quad \text{s.t.}\quad W_s y \ge h_s - T_s \hat x,\quad z - q_s^\top y \ge -\hat\eta,\quad 0 \le y \le u_s,\ z \ge 0,
+```
 
 with duals $\pi_s$ on the first constraint block and $\mu_s$ on the second. Since $x$ and $\eta$ appear only on the right-hand sides, these duals stay feasible for the dual problem at any other $(x, \eta)$, and weak duality gives a lower bound on $\phi_s$ that is exact at the trial point. Averaging over scenarios gives the cut
 
-$$\beta = -\sum_s p_s\, T_s^\top \pi_s, \qquad \gamma = -\sum_s p_s\, \mu_s, \qquad a = \sum_s p_s\, \phi_s(\hat x, \hat\eta) - \beta^\top \hat x - \gamma\, \hat\eta.$$
+```math
+\beta = -\sum_s p_s\, T_s^\top \pi_s, \qquad \gamma = -\sum_s p_s\, \mu_s, \qquad a = \sum_s p_s\, \phi_s(\hat x, \hat\eta) - \beta^\top \hat x - \gamma\, \hat\eta.
+```
 
 The master value is a lower bound, the true objective of each trial point is an upper bound, and the loop stops when the two are within a relative tolerance.
 
