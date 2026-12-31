@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# Gurobi
+gurobi.lic
+*.lic
+gurobi.log
+*.lp
+*.mps
+*.sol
+*.ilp
+
+# editors and operating system
+.vscode/
+.idea/
+.DS_Store
+.ipynb_checkpoints/
